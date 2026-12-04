@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricardo Pérez · Técnico en Desarrollo de Software</title>
+<meta name="description" content="Portafolio de Ricardo Pérez, Técnico en Desarrollo de Software de San Salvador, El Salvador. Proyectos, logros y certificaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --anil:#22307a;        /* añil salvadoreño */
+    --anil-claro:#3d4fb0;
+    --lago:#dfe7e4;        /* neblina del lago de Ilopango */
+    --papel:#f3f5f2;
+    --tinta:#17201f;
+    --tenue:#56625f;
+    --maiz:#e2a529;        /* acento: maíz */
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.65 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--maiz);outline-offset:3px;border-radius:2px}
+  .wrap{width:min(1080px,100% - 3rem);margin-inline:auto}
+  h1,h2,h3,.sans{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+
+  /* Navegación */
+  nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--papel) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #d6ddda}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .marca{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.02em}
+  .marca span{display:inline-block;width:.55em;height:.55em;background:var(--maiz);border-radius:50%;margin-left:.15em}
+  nav ul{list-style:none;display:flex;gap:1.6rem;font-family:"Bricolage Grotesque";font-size:.95rem}
+  nav ul a{text-decoration:none;color:var(--tenue);transition:color 160ms ease}
+  nav ul a:hover{color:var(--anil)}
+
+  /* Portada */
+  .portada{background:var(--anil);color:#eef0fb;padding:7rem 0 5.5rem;position:relative;overflow:hidden}
+  .portada::after{content:"";position:absolute;right:-12vw;bottom:-30vw;width:60vw;height:60vw;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 4vw rgba(255,255,255,.03),0 0 0 9vw rgba(255,255,255,.025)}
+  .portada p.lugar{font-family:"Bricolage Grotesque";font-size:1rem;opacity:.8;margin-bottom:1.2rem}
+  .portada h1{font-weight:800;font-size:clamp(3.2rem,11vw,8.5rem);line-height:.92;letter-spacing:-.045em;max-width:9ch}
+  .portada .rol{font-family:"Bricolage Grotesque";font-size:clamp(1.2rem,2.4vw,1.6rem);margin-top:1.6rem;max-width:32ch;line-height:1.35}
+  .carga{margin-top:3rem;max-width:420px;position:relative;z-index:1}
+  .carga .texto{font-family:"Bricolage Grotesque";font-size:.98rem;display:flex;justify-content:space-between;margin-bottom:.55rem;opacity:.9}
+  .barra{height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+  .barra i{display:block;height:100%;width:72%;background:var(--maiz);border-radius:3px;transform-origin:left;animation:cargar 2.4s var(--ease-out) .3s both}
+  @keyframes cargar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.6rem;position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:"Bricolage Grotesque";font-weight:600;font-size:1rem;padding:.85rem 1.35rem;border-radius:999px;text-decoration:none;transition:transform 160ms var(--ease-out),background 160ms ease}
+  .btn:active{transform:scale(.97)}
+  .btn.principal{background:var(--maiz);color:var(--tinta)}
+  .btn.secundario{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  @media (hover:hover) and (pointer:fine){.btn.principal:hover{background:#f0b63c}.btn.secundario:hover{background:rgba(255,255,255,.1)}}
+
+  section{padding:5.5rem 0}
+  h2{font-weight:800;font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:2rem}
+  .intro{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+  .intro p{max-width:62ch;margin-bottom:1rem}
+  .intro p strong{font-weight:600;color:var(--anil)}
+  .datos{list-style:none;border-top:2px solid var(--tinta)}
+  .datos li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid #cfd8d4;font-family:"Bricolage Grotesque"}
+  .datos li span:first-child{color:var(--tenue)}
+
+  /* Logros como línea de tiempo (es una secuencia real por año) */
+  .logros{background:var(--lago)}
+  .linea{list-style:none;position:relative;margin-left:.5rem}
+  .linea::before{content:"";position:absolute;left:0;top:.6rem;bottom:.6rem;width:2px;background:#b9c7c2}
+  .linea li{position:relative;padding:0 0 2.4rem 2.4rem;display:grid;grid-template-columns:5.5rem 1fr;gap:1.2rem}
+  .linea li:last-child{padding-bottom:0}
+  .linea li::before{content:"";position:absolute;left:-6px;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--papel);border:2px solid var(--anil)}
+  .linea li.oro::before{background:var(--maiz);border-color:var(--maiz);width:18px;height:18px;left:-8px;top:.35rem}
+  .anio{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.5rem;color:var(--anil)}
+  .linea h3{font-weight:600;font-size:1.25rem;letter-spacing:-.01em}
+  .linea p{color:var(--tenue);max-width:58ch}
+
+  /* Certificaciones */
+  .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 2.5rem}
+  .cert{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.05rem 0;border-bottom:1px solid #d3dbd8}
+  .cert h3{font-weight:600;font-size:1.08rem}
+  .cert span{font-family:"Bricolage Grotesque";color:var(--tenue);font-size:.95rem;white-space:nowrap}
+
+  .habilidades{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+  .habilidades li{list-style:none;font-family:"Bricolage Grotesque";padding:.5rem 1rem;border-radius:999px;background:#fff;border:1px solid #d3dbd8}
+
+  /* Contacto */
+  .contacto{background:var(--tinta);color:#e9eeec}
+  .contacto h2{color:#fff;max-width:14ch}
+  .contacto p{max-width:52ch;color:#b8c3bf;margin-bottom:2rem}
+  .contacto .correo{font-family:"Bricolage Grotesque";font-weight:600;font-size:clamp(1.3rem,3.6vw,2.2rem);color:var(--maiz);text-decoration-thickness:2px;text-underline-offset:6px;word-break:break-all}
+  footer{background:var(--tinta);color:#8a9792;font-family:"Bricolage Grotesque";font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px solid #2b3533}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    .portada{padding:4.5rem 0 4rem}
+    .intro{grid-template-columns:1fr;gap:2rem}
+    .linea li{grid-template-columns:1fr;gap:.2rem}
+    section{padding:4rem 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .barra i{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Ricardo Pérez<span aria-hidden="true"></span></a>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#logros">Logros</a></li>
+      <li><a href="#certificaciones">Certificaciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="portada" id="inicio">
+  <div class="wrap">
+    <p class="lugar">San Salvador, El Salvador</p>
+    <h1>Ricardo Pérez</h1>
+    <p class="rol">Técnico en Desarrollo de Software. Hago páginas web, diseño y proyectos de tecnología.</p>
+    <div class="carga" role="img" aria-label="Barra de progreso decorativa: cargando lo que sigue">
+      <div class="texto"><span>Cargando lo que sigue...</span><span>2027</span></div>
+      <div class="barra"><i></i></div>
+    </div>
+    <div class="acciones">
+      <a class="btn principal" href="mailto:reacherperez493@gmail.com">Escribirme un correo</a>
+      <a class="btn secundario" href="https://github.com/richardperez-dev">Ver mi GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="sobre-mi">
+    <div class="wrap intro">
+      <h2>Código, diseño y, desde 2027, leyes.</h2>
+      <div>
+        <p>Me gradué como <strong>Técnico en Desarrollo de Software</strong> en el Instituto Nacional de San Miguel Tepezontes (INSAMT). Ahí aprendí desde instalar un sistema operativo hasta construir interfaces con React y controlar versiones con Git.</p>
+        <p>En 2027 empiezo la <strong>Licenciatura en Ciencias Jurídicas</strong>. Me interesa entender cómo funcionan los sistemas, sean de software o de la sociedad, y usar la tecnología para resolver problemas reales.</p>
+        <ul class="datos">
+          <li><span>Formación</span><span>Bachillerato Técnico, 2024-2026</span></li>
+          <li><span>Universidad</span><span>Ciencias Jurídicas, desde 2027</span></li>
+          <li><span>Idiomas</span><span>Español nativo, inglés básico</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="logros" id="logros">
+    <div class="wrap">
+      <h2>Logros en la Feria Nacional CIMAT</h2>
+      <ol class="linea">
+        <li class="oro">
+          <span class="anio">2026</span>
+          <div>
+            <h3>Primer lugar en Ingeniería con Volt Audit IoT</h3>
+            <p>8.ª Feria Nacional de Ciencia, Ingeniería, Matemáticas, Arte y Tecnología (CIMAT). Proyecto de Internet de las Cosas presentado por mi instituto.</p>
+          </div>
+        </li>
+        <li>
+          <span class="anio">2025</span>
+          <div>
+            <h3>Cuarto lugar en Tecnología con LoRaLink</h3>
+            <p>7.ª Feria Nacional CIMAT. Proyecto de comunicación con tecnología LoRa.</p>
+          </div>
+        </li>
+        <li>
+          <span class="anio">2024</span>
+          <div>
+            <h3>Representante en Desarrollo de Software</h3>
+            <p>Participé en la Competencia Nacional CIMAT en nombre del INSAMT, como también en 2023 y 2026.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="certificaciones">
+    <div class="wrap">
+      <h2>Certificaciones</h2>
+      <div class="certs">
+        <div class="cert"><h3>Formateo e instalación de sistemas</h3><span>120 h</span></div>
+        <div class="cert"><h3>Linux: entorno de desarrollo</h3><span>120 h</span></div>
+        <div class="cert"><h3>Impresión 3D</h3><span>120 h</span></div>
+        <div class="cert"><h3>Git y GitHub</h3><span>60 h</span></div>
+        <div class="cert"><h3>React JS</h3><span>60 h</span></div>
+        <div class="cert"><h3>Robótica con C++</h3><span>2024</span></div>
+        <div class="cert"><h3>Diseño gráfico digital</h3><span>2024</span></div>
+        <div class="cert"><h3>DI + Universitaria</h3><span>2026</span></div>
+      </div>
+      <ul class="habilidades" aria-label="Habilidades">
+        <li>HTML y CSS</li><li>JavaScript</li><li>React</li><li>Git y GitHub</li><li>Linux</li><li>C++</li><li>Impresión 3D</li><li>Canva y Picsart</li><li>Análisis de datos</li><li>Atención al cliente</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <h2>¿Tienes un proyecto o una vacante?</h2>
+      <p>Busco mi primer trabajo en soporte técnico, desarrollo web o diseño. Respondo rápido por correo.</p>
+      <a class="correo" href="mailto:reacherperez493@gmail.com">reacherperez493@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Hecho por Ricardo Pérez en El Salvador, 2026.</div>
+</footer>
+
+</body>
+</html>
