@@ -76,6 +76,16 @@
   .linea p{color:var(--tenue);max-width:58ch}
 
   /* Certificaciones */
+
+  /* proyectos */
+  .proyectos-lista{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .proyectos-lista li{display:flex}
+  .proy{flex:1;display:flex;flex-direction:column;gap:.6rem;padding:1.8rem;border-radius:14px;background:#fff;border:1px solid #d3dbd8;text-decoration:none;transition:transform 180ms var(--ease-out),border-color 180ms ease}
+  .proy:hover{transform:translateY(-3px);border-color:var(--anil)}
+  .proy .tipo{font-family:"Bricolage Grotesque";font-size:.9rem;color:var(--tenue)}
+  .proy h3{font-weight:700;font-size:1.4rem;line-height:1.2;letter-spacing:-.01em;color:var(--anil)}
+  .proy p{color:var(--tinta);flex:1}
+  .proy .ir{font-family:"Bricolage Grotesque";font-weight:600;color:var(--tinta);border-bottom:2px solid var(--maiz);align-self:flex-start}
   .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 2.5rem}
   .cert{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.05rem 0;border-bottom:1px solid #d3dbd8}
   .cert h3{font-weight:600;font-size:1.08rem}
@@ -112,6 +122,7 @@
     <ul>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#logros">Logros</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#certificaciones">Certificaciones</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -176,6 +187,32 @@
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2>Proyectos</h2>
+      <ul class="proyectos-lista">
+        <li><a class="proy" href="https://richardperez-dev.github.io/zompopo-estudio/" target="_blank" rel="noopener">
+          <span class="tipo">Página web · Diseño gráfico</span>
+          <h3>Zompopo Estudio</h3>
+          <p>Sitio de un estudio de diseño ficticio con logos, pósters y empaques, cada uno con su ficha y paleta de colores.</p>
+          <span class="ir">Ver página</span>
+        </a></li>
+        <li><a class="proy" href="https://richardperez-dev.github.io/barberia-el-filo/" target="_blank" rel="noopener">
+          <span class="tipo">Página web · Reservas</span>
+          <h3>Barbería El Filo</h3>
+          <p>Sitio de una barbería ficticia con servicios, barberos y un sistema para reservar cita por día y hora.</p>
+          <span class="ir">Ver página</span>
+        </a></li>
+        <li><a class="proy" href="https://www.canva.com/d/H2o2N_6-3UHEpAm" target="_blank" rel="noopener">
+          <span class="tipo">Presentación en Canva</span>
+          <h3>Diseños de Zompopo Estudio</h3>
+          <p>Los seis diseños del estudio en Canva: el encargo de cada cliente, la solución y la paleta de colores.</p>
+          <span class="ir">Ver diseños en Canva</span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
